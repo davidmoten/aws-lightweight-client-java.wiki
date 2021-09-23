@@ -6,17 +6,22 @@ Here are examples of usage for some common use cases so you don't have to resear
 ### Create a bucket
 ```java
 String xml = Xml
-  .create("CreateBucketConfiguration")
-  .a("xmlns", "http://s3.amazonaws.com/doc/2006-03-01/")
-  .e("LocationConstraint").content(region)
-  .toString();       
+    .create("CreateBucketConfiguration")
+    .a("xmlns", "http://s3.amazonaws.com/doc/2006-03-01/")
+    .e("LocationConstraint").content(region)
+    .toString();       
 s3.path(bucketName)
     .method(HttpMethod.PUT)
     .requestBody(xml)
     .execute();
 ```
 ### Delete a bucket
-
+```java
+s3
+    .path(bucketName) 
+    .method(HttpMethod.DELETE) 
+    .execute();
+```
 ### Put an object
 ```java
 s3
@@ -43,7 +48,7 @@ String text = s3
 ```
 ### Read an object (bytes)
 ```java
-byte[]  = s3
+byte[] bytes = s3
     .path(bucketName, objectName)
     .responseAsBytes();      
 ```
@@ -54,15 +59,21 @@ ResponseInputStream r = s3
     .responseInputStream);
 System.out.println(r.statusCode());
 ```
-### Read an object
+
+### Read an object with metadata
 ```java
-byte[]  = s3
+Response r = s3
     .path(bucketName, objectName)
-    .responseAsBytes();      
+    .response();
+System.out.println("response ok=" + response.isOk());
+System.out.println(r.content().length + " chars read");
+System.out.println("category=" + r.metadata("category").orElse(""));
 ```
 ### Delete an object
 ```java
-
+s3.path(bucketName, objectName) 
+    .method(HttpMethod.DELETE) 
+    .execute();
 ```
 
 ### Multipart upload
