@@ -35,7 +35,35 @@ s3
     .metadata("category", "something")
     .execute();
 ```
+### Read an object (text)
+```java
+String text = s3
+    .path(bucketName, objectName)
+    .responseAsUtf8();
+```
+### Read an object (bytes)
+```java
+byte[]  = s3
+    .path(bucketName, objectName)
+    .responseAsBytes();      
+```
+### Read an object (InputStream)
+```java
+ResponseInputStream r = s3
+    .path(bucketName, objectName)
+    .responseInputStream);
+System.out.println(r.statusCode());
+```
+### Read an object
+```java
+byte[]  = s3
+    .path(bucketName, objectName)
+    .responseAsBytes();      
+```
 ### Delete an object
+```java
+
+```
 
 ### Multipart upload
 
