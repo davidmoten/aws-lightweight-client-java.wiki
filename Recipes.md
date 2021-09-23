@@ -13,6 +13,66 @@ Here are examples of usage for some common use cases so you don't have to resear
 
 ### Multipart upload
 
+```java
+// want to upload two large text fragments (at least 5MB each)
+String text1 = ...
+String text2 = ...
+
+// start new multipart upload
+String uploadId = s3 
+        .path(bucketName, objectName) 
+        .query("uploads") 
+        .method(HttpMethod.POST) 
+        .responseAsXml() 
+        .content("UploadId");
+
+// upload part 1
+String tag1 = s3.path(bucketName, objectName) 
+        .method(HttpMethod.PUT) 
+        .query("partNumber", "1") 
+        .query("uploadId", uploadId) 
+        .requestBody(text1) 
+        .response() 
+        .headers() 
+        .get("ETag") 
+        .get(0);
+
+// upload part 2
+String tag2 = s3.path(bucketName, objectName) 
+        .method(HttpMethod.PUT) 
+        .query("partNumber", "2") 
+        .query("uploadId", uploadId) 
+        .requestBody(text2) 
+        .response() 
+        .headers() 
+        .get("ETag") 
+        .get(0);
+
+// complete upload
+String xml = Xml 
+        .create("CompleteMultipartUpload") 
+        .attribute("xmlns", "http:s3.amazonaws.com/doc/2006-03-01/") 
+        .element("Part") 
+        .element("ETag").content(tag1.substring(1, tag1.length() - 1)) 
+        .up() 
+        .element("PartNumber").content("1") 
+        .up().up() 
+        .element("Part") 
+        .element("ETag").content(tag2.substring(1, tag2.length() - 1)) 
+        .up() 
+        .element("PartNumber").content("2") 
+        .toString();
+
+s3.path(bucketName, objectName) 
+        .method(HttpMethod.POST) 
+        .query("uploadId", uploadId) 
+        .header("Content-Type", "application/xml") 
+        .unsignedPayload() 
+        .requestBody(xml) 
+        .execute();
+
+```
+
 ## SQS
 
 ### Create a queue
