@@ -4,11 +4,37 @@ Here are examples of usage for some common use cases so you don't have to resear
 ## S3
 
 ### Create a bucket
-
+```java
+String xml = Xml
+  .create("CreateBucketConfiguration")
+  .a("xmlns", "http://s3.amazonaws.com/doc/2006-03-01/")
+  .e("LocationConstraint").content(region)
+  .toString();       
+s3.path(bucketName)
+    .method(HttpMethod.PUT)
+    .requestBody(xml)
+    .execute();
+```
 ### Delete a bucket
 
 ### Put an object
+```java
+s3
+    .path(bucketName, objectName)
+    .method(HttpMethod.PUT)
+    .requestBody("hi there")
+    .execute();
+```
 
+### Put an object with metadata
+```java
+s3
+    .path(bucketName, objectName)
+    .method(HttpMethod.PUT)
+    .requestBody("hi there")
+    .metadata("category", "something")
+    .execute();
+```
 ### Delete an object
 
 ### Multipart upload
