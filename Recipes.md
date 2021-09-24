@@ -40,6 +40,13 @@ s3
     .metadata("category", "something")
     .execute();
 ```
+
+### Check object exists
+```java
+boolean exists = s3
+  .path(bucket, objectName)
+  .exists();
+```
 ### Read an object (text)
 ```java
 String text = s3
