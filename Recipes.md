@@ -145,6 +145,13 @@ s3.path(bucketName, objectName)
 
 ```
 
+### Presigned url to get object
+```java
+String url = s3
+    .path(bucketName, objectName)
+    .presignedUrl(1, TimeUnit.HOURS);
+```
+
 ## SQS
 
 ### Create a queue
