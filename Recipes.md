@@ -45,6 +45,7 @@ s3
 ```java
 boolean exists = s3
   .path(bucket, objectName)
+  .method(HttpMethod.HEAD)
   .exists();
 ```
 ### Read an object (text)
@@ -75,6 +76,17 @@ Response r = s3
 System.out.println("response ok=" + response.isOk());
 System.out.println(r.content().length + " chars read");
 System.out.println("category=" + r.metadata("category").orElse(""));
+```
+
+### Read Last-Modified of an object
+```java
+Response r = s3
+  .path(bucket, objectName)
+  .method(HttpMethod.HEAD)
+  .response();
+if (r.isOk()) {
+    Instant lastModified = r.firstHeaderFullDate("Last-Modified").get();
+}
 ```
 ### Delete an object
 ```java
