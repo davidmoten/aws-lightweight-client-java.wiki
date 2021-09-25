@@ -84,7 +84,7 @@ Response r = s3
   .path(bucket, objectName)
   .method(HttpMethod.HEAD)
   .response();
-if (r.isOk()) {
+if (r.exists()) {
     Instant lastModified = r.firstHeaderFullDate("Last-Modified").get();
 }
 ```
