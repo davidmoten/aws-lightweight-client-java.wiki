@@ -48,6 +48,8 @@ boolean exists = s3
   .method(HttpMethod.HEAD)
   .exists();
 ```
+Note that `exists` throws if status code is not 2xx or 404.
+
 ### Read an object (text)
 ```java
 String text = s3
