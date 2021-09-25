@@ -166,7 +166,7 @@ String url = s3
     .presignedUrl(1, TimeUnit.HOURS);
 ```
 
-Compare that bit of code to the [ridiculously large chunk of code](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/examples-s3-presign.html#get-presignedobject) using AWS SDK v2!
+Compare that bit of code to the [verbosity](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/examples-s3-presign.html#get-presignedobject) of AWS SDK v2!
 
 ## SQS
 
