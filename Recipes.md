@@ -96,8 +96,29 @@ s3.path(bucketName, objectName)
     .method(HttpMethod.DELETE) 
     .execute();
 ```
+### Multipart upload a file
+```java
+Multipart 
+  .s3(s3)
+  .bucket("mybucket")
+  .key("mykey")
+  .upload(file);
+```
 
-### Multipart upload
+### Multipart upload to an OutputStream
+```java
+try (MultipartOutputStream out = Multipart 
+  .s3(s3)
+  .bucket("mybucket")
+  .key("mykey")
+  .outputStream()) {
+  out.write(bytes, 100, 1000);
+  out.write(bytes2);
+}
+```
+
+### Multipart upload raw commands
+Use the Multipart helper above!!
 
 ```java
 // want to upload two large text fragments (at least 5MB each)
