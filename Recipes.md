@@ -105,13 +105,13 @@ Multipart
   .upload(file);
 ```
 
-### Multipart upload to an OutputStream
+### Multipart upload using an OutputStream
 ```java
 try (MultipartOutputStream out = Multipart 
-  .s3(s3)
-  .bucket("mybucket")
-  .key("mykey")
-  .outputStream()) {
+      .s3(s3)
+      .bucket("mybucket")
+      .key("mykey")
+      .outputStream()) {
   out.write(bytes, 100, 1000);
   out.write(bytes2);
 }
