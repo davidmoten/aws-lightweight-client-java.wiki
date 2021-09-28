@@ -199,7 +199,16 @@ Compare that bit of code to the [verbosity](https://docs.aws.amazon.com/sdk-for-
 
 ### Delete a queue
 
+## SNS
 
+### Publish a message
+```
+sns
+  .query("Action", "Publish") //
+  .query("TopicArn", arn) //
+  .query("Message", message) //
+  .execute();
+```
 
 
 
