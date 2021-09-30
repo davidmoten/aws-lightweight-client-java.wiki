@@ -198,6 +198,18 @@ sqs.query("Action", "CreateQueue")
     .execute();
 ```
 
+### Create a FIFO queue
+```java
+String queueUrl = sqs.query("Action", "CreateQueue") 
+  .query("QueueName", queueName(applicationName, key)) 
+  .attribute("FifoQueue", "true") 
+  .attribute("ContentBasedDeduplication", "true") 
+  .attribute("MessageRetentionPeriod", String.valueOf(TimeUnit.DAYS.toSeconds(14))) 
+  .attribute("VisibilityTimeout", "30") 
+  .responseAsXml() 
+  .content("CreateQueueResult", "QueueUrl");
+```
+
 ### Get queue url
 ```java
 String queueUrl = sqs 
