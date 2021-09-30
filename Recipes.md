@@ -192,12 +192,57 @@ Compare that bit of code to the [verbosity](https://docs.aws.amazon.com/sdk-for-
 ## SQS
 
 ### Create a queue
+```java
+sqs.query("Action", "CreateQueue") 
+    .query("QueueName", queueName) 
+    .execute();
+```
+
+### Get queue url
+```java
+String queueUrl = sqs 
+    .query("Action", "GetQueueUrl") 
+    .query("QueueName", queueName) 
+    .responseAsXml() 
+    .content("GetQueueUrlResult", "QueueUrl");
+```
 
 ### Send a message to a queue
+```java
+sqs.url(queueUrl) 
+    .query("Action", "SendMessage") 
+    .query("MessageBody", "hi there") 
+    .execute();
+```
 
 ### Read from a queue
+```java
+List<XmlElement> list;
+do {
+    list = sqs.url(queueUrl)
+        .query("Action", "ReceiveMessage")
+        .responseAsXml()
+        .child("ReceiveMessageResult")
+        .children();
+
+    list.forEach(x -> {
+	    String msg = x.child("Body").content();
+	    System.out.println(msg);
+	    // mark message as read
+	    sqs.url(queueUrl)
+	            .query("Action", "DeleteMessage")
+	            .query("ReceiptHandle", x.child("ReceiptHandle").content())
+	            .execute();
+    });
+} while (!list.isEmpty());
+```
 
 ### Delete a queue
+```java
+sqs.url(queueUrl) 
+    .query("Action", "DeleteQueue") 
+    .execute();
+```
 
 ## SNS
 
