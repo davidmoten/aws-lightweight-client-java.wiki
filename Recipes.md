@@ -105,16 +105,22 @@ Multipart
   .upload(file);
 ```
 
-### Multipart upload using an OutputStream
+### Multipart upload a file
 ```java
-try (MultipartOutputStream out = Multipart 
-      .s3(s3)
-      .bucket("mybucket")
-      .key("mykey")
-      .outputStream()) {
-  out.write(bytes, 100, 1000);
-  out.write(bytes2);
-}
+Multipart 
+  .s3(s3)
+  .bucket("mybucket")
+  .key("mykey")
+  .upload(file);
+```
+
+### Multipart upload using an InputStream factory
+```java
+Multipart 
+  .s3(s3)
+  .bucket("mybucket")
+  .key("mykey")
+  .upload(() -> createInputStream());
 ```
 
 ### Multipart upload raw commands
