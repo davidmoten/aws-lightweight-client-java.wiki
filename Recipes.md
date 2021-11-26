@@ -96,14 +96,6 @@ s3.path(bucketName, objectName)
     .method(HttpMethod.DELETE) 
     .execute();
 ```
-### Multipart upload a file
-```java
-Multipart 
-  .s3(s3)
-  .bucket("mybucket")
-  .key("mykey")
-  .upload(file);
-```
 
 ### Multipart upload a file
 ```java
