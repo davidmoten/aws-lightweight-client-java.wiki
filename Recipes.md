@@ -123,8 +123,20 @@ Multipart
   .upload(() -> createInputStream());
 ```
 
+### Multipart upload using an OutputStream
+```java
+try (MultipartOutputStream out = Multipart 
+      .s3(s3)
+      .bucket("mybucket")
+      .key("mykey")
+      .outputStream()) {
+  out.write(bytes, 100, 1000);
+  out.write(bytes2);
+}
+```
+
 ### Multipart upload raw commands
-Use the Multipart helper above!!
+For info only, you should use the Multipart helper above!!
 
 ```java
 // want to upload two large text fragments (at least 5MB each)
